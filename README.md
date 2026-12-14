@@ -24,13 +24,12 @@ npm run dev
 title: "記事のタイトル"
 description: "記事の説明"
 pubDate: 2026-12-11
-draft: false
 ---
 
 本文を書きます。
 ```
 
-`draft: true` にすると、記事一覧とビルド結果から除外されます。サイト名と説明は `src/layouts/Layout.astro` と `src/pages/index.astro` で変更できます。
+サイト名と説明は `src/layouts/Layout.astro` と `src/pages/index.astro` で変更できます。
 
 ## GitHub Pages へのデプロイ
 
