@@ -11,7 +11,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title={post.data.title} description={post.data.description}>
+<Layout title={post.data.title} description={post.data.description} type="article">
   <article>
     <header class="mt-2 text-center">
       <time class="text-sm text-stone-500" datetime={post.data.pubDate.toISOString()}>
