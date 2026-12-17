@@ -38,6 +38,7 @@ const imageUrl = new URL('/og-image.png', Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={`${siteName} RSS`} href="/rss.xml" />
     <title>{pageTitle}</title>
+    <slot name="head" />
   </head>
   <body class="min-h-screen bg-stone-50 text-stone-900 antialiased">
     <div class="mx-auto max-w-3xl px-6">

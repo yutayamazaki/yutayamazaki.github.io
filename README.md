@@ -24,10 +24,15 @@ npm run dev
 title: "記事のタイトル"
 description: "記事の説明"
 pubDate: 2026-12-11
+updatedDate: 2026-12-11
 ---
 
 本文を書きます。
 ```
+
+`pubDate` と `updatedDate` はどちらも必須です。新規記事では同じ日付を設定し、記事の内容を大きく更新したときに `updatedDate` を変更します。`updatedDate` は `pubDate` 以降の日付にしてください。
+
+記事の公開日と更新日はページと構造化データに表示され、更新日は記事用サイトマップの `lastmod` にも反映されます。
 
 サイト名と説明は `src/layouts/Layout.astro` と `src/pages/index.astro` で変更できます。
 

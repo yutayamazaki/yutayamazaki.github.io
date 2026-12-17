@@ -8,6 +8,10 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date(),
+  }).refine(({ pubDate, updatedDate }) => updatedDate >= pubDate, {
+    path: ['updatedDate'],
+    message: 'updatedDate must be on or after pubDate',
   }),
 });
 
