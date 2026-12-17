@@ -1,5 +1,5 @@
 ---
-title: "GitHub Actions をセルフホストランナーで動かす"
+title: "GitHub Actions のセルフホストランナーを運用し始めた"
 description: "GitHub Actions の一部を社内の2台で動かしている。"
 pubDate: 2026-12-18
 ---
