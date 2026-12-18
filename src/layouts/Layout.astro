@@ -1,17 +1,19 @@
 ---
 import '../styles/global.css';
+import { shareImageSize, siteName } from '../site';
 
 interface Props {
   title: string;
   description: string;
   type?: 'website' | 'article';
+  shareImage?: { path: string; alt: string };
 }
 
-const { title, description, type = 'website' } = Astro.props;
-const siteName = 'Yuta Yamazaki';
+const { title, description, type = 'website', shareImage } = Astro.props;
 const pageTitle = `${title} | ${siteName}`;
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
-const imageUrl = new URL('/og-image.png', Astro.site);
+const imageUrl = new URL(shareImage?.path ?? '/og-image.png', Astro.site);
+const imageAlt = shareImage?.alt ?? '黒い背景に白い山';
 ---
 
 <!doctype html>
@@ -27,14 +29,14 @@ const imageUrl = new URL('/og-image.png', Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="黒い背景に白い山" />
+    <meta property="og:image:width" content={String(shareImageSize.width)} />
+    <meta property="og:image:height" content={String(shareImageSize.height)} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
-    <meta name="twitter:image:alt" content="黒い背景に白い山" />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={`${siteName} RSS`} href="/rss.xml" />
     <title>{pageTitle}</title>

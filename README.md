@@ -34,6 +34,8 @@ updatedDate: 2026-12-11
 
 記事の公開日はページと構造化データに出力され、更新日は記事用サイトマップの `lastmod` に反映されます。
 
+記事のタイトルから、SNS で共有したときに表示される OGP 画像をビルド時に生成します。
+
 サイト名と説明は `src/layouts/Layout.astro` と `src/pages/index.astro` で変更できます。
 
 ## GitHub Pages へのデプロイ

@@ -9,6 +9,10 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const shareImage = {
+  path: `${Astro.url.pathname.replace(/\/$/, '')}/og.png`,
+  alt: `「${post.data.title}」のタイトル画像`,
+};
 const publishedDate = post.data.pubDate.toISOString().slice(0, 10);
 const structuredData = JSON.stringify({
   '@context': 'https://schema.org',
@@ -25,7 +29,7 @@ const structuredData = JSON.stringify({
 }).replace(/</g, '\\u003c');
 ---
 
-<Layout title={post.data.title} description={post.data.description} type="article">
+<Layout title={post.data.title} description={post.data.description} type="article" shareImage={shareImage}>
   <script slot="head" type="application/ld+json" set:html={structuredData} />
   <article>
     <header class="mt-2 text-center">
