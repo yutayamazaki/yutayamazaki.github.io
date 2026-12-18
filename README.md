@@ -4,7 +4,7 @@ Astro、TypeScript、Tailwind CSS で作成した静的ブログです。
 
 ## 開発
 
-Node.js 22.23.4 以上と npm を使用します。
+Node.js 26.15.1 以上と npm を使用します。
 
 ```sh
 npm ci
