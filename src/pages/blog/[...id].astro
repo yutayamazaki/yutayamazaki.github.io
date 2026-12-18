@@ -14,17 +14,23 @@ const shareImage = {
   alt: `「${post.data.title}」のタイトル画像`,
 };
 const publishedDate = post.data.pubDate.toISOString().slice(0, 10);
+const updatedDate = post.data.updatedDate.toISOString().slice(0, 10);
+const author = {
+  '@type': 'Person',
+  name: '山﨑祐太',
+  url: new URL('/about/', Astro.site).href,
+  sameAs: 'https://github.com/yutayamazaki',
+};
 const structuredData = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: post.data.title,
   description: post.data.description,
   datePublished: publishedDate,
-  author: {
-    '@type': 'Person',
-    name: '山﨑祐太',
-    url: new URL('/about/', Astro.site).href,
-  },
+  dateModified: updatedDate,
+  image: new URL(shareImage.path, Astro.site).href,
+  author,
+  publisher: author,
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
 }).replace(/</g, '\\u003c');
 ---
