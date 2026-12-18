@@ -66,9 +66,12 @@ function renderText(markup: string, size: number, maxWidth?: number, maxHeight?:
 
 async function renderTitle(title: string) {
   const markup = titleMarkup(title);
-  const large = await renderText(markup, 74, contentWidth);
-  // Most titles fit in two lines at full size. Give longer titles more room.
-  if (large.info.width <= contentWidth && large.info.height <= 160) return large;
+  const [large, twoLines] = await Promise.all([
+    renderText(markup, 74, contentWidth),
+    renderText('国Ag\n国Ag', 74, contentWidth),
+  ]);
+  // Measure two lines in the current environment because font metrics vary by platform.
+  if (large.info.width <= contentWidth && large.info.height <= twoLines.info.height + 16) return large;
 
   const compact = await renderText(markup, 60, contentWidth);
   if (compact.info.width <= contentWidth && compact.info.height <= titleHeight) return compact;
