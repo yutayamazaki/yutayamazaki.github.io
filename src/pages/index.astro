@@ -32,7 +32,7 @@ const structuredData = JSON.stringify({
               <time class="text-sm text-stone-500" datetime={post.data.pubDate.toISOString()}>
                 {post.data.pubDate.toISOString().slice(0, 10)}
               </time>
-              <h3 class="mt-2 text-lg font-semibold">{post.data.title}</h3>
+              <h2 class="mt-2 text-lg font-semibold">{post.data.title}</h2>
             </a>
           </li>
         ))}
