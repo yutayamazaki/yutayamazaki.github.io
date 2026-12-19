@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "@astrojs/rss": "4.0.20",
-    "@astrojs/sitemap": "3.7.8",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.0",
     "sharp": "0.35.6",
@@ -22,6 +21,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
     "typescript": "^6.0.3"
   },
   "overrides": {

@@ -9,10 +9,13 @@ const escapeXml = (value: string) => value
   .replaceAll("'", '&apos;');
 
 export const GET: APIRoute = async ({ site }) => {
-  if (!site) throw new Error('Astro site URL is required for the blog sitemap.');
+  if (!site) throw new Error('Astro site URL is required for the sitemap.');
 
   const posts = await getCollection('blog');
-  const entries = posts.map(({ id, data }) => {
+  const pages = ['/', '/about/'].map((path) =>
+    `  <url><loc>${escapeXml(new URL(path, site).href)}</loc></url>`,
+  );
+  const articles = posts.map(({ id, data }) => {
     const path = id.split('/').map(encodeURIComponent).join('/');
     const url = new URL(`/blog/${path}/`, site).href;
     const lastmod = data.updatedDate.toISOString().slice(0, 10);
@@ -21,7 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    `${entries.join('\n')}\n</urlset>\n`;
+    `${[...pages, ...articles].join('\n')}\n</urlset>\n`;
 
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
 };
